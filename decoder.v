@@ -22,7 +22,6 @@ module decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, LEDR);
 			last_data_received <= 8'h00;
 		else if (ps2_key_pressed == 1'b1)
 			last_data_received <= ps2_key_data;
-		else last_data_receieved <= 8'h00;
 	end
 
 	PS2_Controller PS2 (
