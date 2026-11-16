@@ -210,7 +210,7 @@ module ps2_clk_dat (clk, reset, start_sending, scan_code, ps2_clk, ps2_dat, data
     assign (weak0, weak1) ps2_clk = 1'b1;   // bi-dir signal
     assign (weak0, weak1) ps2_dat = 1'b1;   // bi-dir signal
     assign ps2_clk = (clk_ready) ? clk_div[2] : 1'b1;           // output ps2_clk
-    assign ps2_dat = (ps2_buf | (~data_ready)) ? 1'b1 : 1'b0;   // output ps2_dat
+    assign #30 ps2_dat = (ps2_buf | (~data_ready)) ? 1'b1 : 1'b0;  // #30: change data after clk rises, like a real keyboard   // output ps2_dat
 
     assign data_sent = (counter == 4'b1011 & ~clk_div[2] & clk_div[1]); 
 
