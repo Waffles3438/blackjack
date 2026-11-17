@@ -12,6 +12,7 @@ module decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, LEDR);
 	// Internal Wires
 	wire [7:0] ps2_key_data;
 	wire ps2_key_pressed;
+	reg pressed = 1'b1;
 
 	// Internal Registers
 	reg [7:0] last_data_received;
@@ -20,8 +21,17 @@ module decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, LEDR);
 	begin
 		if (KEY[0] == 1'b0)
 			last_data_received <= 8'h00;
-		else if (ps2_key_pressed == 1'b1)
-			last_data_received <= ps2_key_data;
+		else if (ps2_key_pressed) begin
+			if(ps2_key_data == 8'hF0) begin
+				pressed <= 1'b0;
+				last_data_received <= 8'h00;
+			end else if(ps2_key_data != 8'hF0 & ~pressed)
+				pressed <= 1'b1;
+			else begin
+				last_data_received <= ps2_key_data;
+				pressed <= 1'b1;
+			end
+		end
 	end
 
 	PS2_Controller PS2 (
@@ -42,7 +52,7 @@ module decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, LEDR);
 		
 		LEDR[8] <= 1'b0;
 		if(last_data_received == 8'h1C) LEDR[7:0] <= 8'b11111111;
-		else if(last_data_received == 8'h29) LEDR[7:0] <= 8'b01111111;
+		else if(last_data_received == 8'h32) LEDR[7:0] <= 8'b01111111;
 		else LEDR[7:0] <= 8'b00000000;
 		LEDR[9] = ps2_key_pressed;
 	
