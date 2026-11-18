@@ -1,4 +1,3 @@
-
 `timescale 1ns / 1ps
 
 module testbench ( );
@@ -22,33 +21,29 @@ module testbench ( );
     wire [23:0] VGA_COLOR;
     wire plot;
 
-    // Clock initialization
+    //Initialize the clock 
     initial begin
         CLOCK_50 <= 1'b0;
     end
 
-    // Clock generator
     always @(*) begin : Clock_Generator
         #(CLOCK_PERIOD / 2)
         CLOCK_50 <= ~CLOCK_50;
     end
 
-    // Simulation sequence
     initial begin
 
-        // Initialize inputs
+        //Initialize inputs, dont use switch but set to 0 so not random values  
         KEY <= 4'b1110;
         SW <= 10'b0;
 
-        // Release reset
+        //Release reset
         #20 KEY[0] <= 1'b1;
 
-        // Allow the Blackjack display to run
     end
 
-    // Instantiate Blackjack top module
-    top U1 (CLOCK_50, SW, KEY, HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, LEDR, VGA_X, VGA_Y, VGA_COLOR, plot
-);
+    //Instantiate Blackjack top module
+    top U1 (CLOCK_50, SW, KEY, HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, LEDR, VGA_X, VGA_Y, VGA_COLOR, plot);
 
     defparam U1.RESOLUTION = RESOLUTION;
 

@@ -1,4 +1,3 @@
-
 module blackjackDisplay (CLOCK_50, resetn, x, y, color, write); 
     
     input wire CLOCK_50;
@@ -17,7 +16,7 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write);
     parameter GREEN = 9'b000111000;
     parameter WHITE = 9'b111111111;
 
-    // Continuously draw the current pixel
+    //Continuously draw the current pixel
     assign write = resetn;
 
     always @(*) begin
