@@ -9,7 +9,7 @@
 module tb();
 
     reg CLOCK_50 = 0;       // DE-series 50 MHz clock
-    reg [3:0] KEY = 0;      // DE-series pushbutton keys (written by the DESim GUI)
+    reg [3:0] KEY = 0;      // DE-series pushbutton keys
     reg [9:0] SW = 0;       // DE-series SW switches
     wire [47:0] HEX;        // HEX displays (six ports)
     wire [9:0] LEDR;        // DE-series LEDs
@@ -52,31 +52,8 @@ module tb();
         end
     end
 
-    // HEX2-HEX5 are not used by the design; keep them blank (active-low, all segments off)
-    assign HEX2 = 7'b1111111;
-    assign HEX3 = 7'b1111111;
-    assign HEX4 = 7'b1111111;
-    assign HEX5 = 7'b1111111;
+    blackjack DUT (.CLOCK_50(CLOCK_50), .SW(SW), .KEY(KEY), .PS2_CLK(ps2_clk), .PS2_DAT(ps2_dat), .LEDR(LEDR));
 
-    // Automatic reset, so KEY0 doesn't have to be pressed before typing.
-    // The DESim GUI reports KEY = 0000 ("all pressed") until a button is first
-    // clicked, which would hold the active-low reset forever. So:
-    //   1. hold KEY low for the first 100 ns  -> power-on reset pulse
-    //   2. then show all keys released (1111) until the GUI sends a real value
-    //   3. after that, pass the GUI's KEY value through unchanged
-    reg por_done = 1'b0;
-    initial #100 por_done = 1'b1;
-
-    reg gui_keys_valid = 1'b0;
-    always @(KEY)
-        if (KEY != 4'b0000)
-            gui_keys_valid = 1'b1;
-
-    wire [3:0] KEY_DUT = !por_done      ? 4'b0000 :
-                         gui_keys_valid ? KEY     : 4'b1111;
-
-    blackjack DUT (.CLOCK_50(CLOCK_50), .SW(SW), .KEY(KEY_DUT), .PS2_CLK(ps2_clk), .PS2_DAT(ps2_dat), .HEX0(HEX0), .HEX1(HEX1));
-
-    PS2_keyboard KeyBoard (CLOCK_50, KEY_DUT[0], key_action, scan_code, ps2_clk, ps2_dat);
+    PS2_keyboard KeyBoard (CLOCK_50, KEY[0], key_action, scan_code, ps2_clk, ps2_dat);
 
 endmodule
