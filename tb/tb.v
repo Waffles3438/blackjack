@@ -52,7 +52,7 @@ module tb();
         end
     end
 
-    blackjack DUT (.CLOCK_50(CLOCK_50), .SW(SW), .KEY(KEY), .PS2_CLK(ps2_clk), .PS2_DAT(ps2_dat), .LEDR(LEDR));
+    blackjack DUT (.CLOCK_50(CLOCK_50), .SW(SW), .KEY(KEY), .PS2_CLK(ps2_clk), .PS2_DAT(ps2_dat), .HEX0(HEX0), .HEX1(HEX1));
 
     PS2_keyboard KeyBoard (CLOCK_50, KEY[0], key_action, scan_code, ps2_clk, ps2_dat);
 
