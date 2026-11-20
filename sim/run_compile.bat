@@ -8,3 +8,4 @@ vlog ../tb/*.v
 vlog ../*.v
 vlog ../keyboard/*.v
 vlog ../7segment/*.v
+vlog ../LSFR/*.v

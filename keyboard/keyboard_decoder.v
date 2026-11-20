@@ -1,4 +1,4 @@
-module keyboard_decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, counter);
+module keyboard_decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, keyCode);
 
 	input CLOCK_50;
 	input [3:0] KEY;
@@ -7,7 +7,7 @@ module keyboard_decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, counter);
 	inout PS2_DAT;
 	
 	// counter for 7 seg display
-	output reg [7:0] counter = 8'b1;
+	output reg [7:0] keyCode;
 	
 	// Internal Wires
 	wire [7:0] ps2_key_data;
@@ -37,13 +37,7 @@ module keyboard_decoder(CLOCK_50, KEY, PS2_CLK, PS2_DAT, counter);
 	
 	// incrementing counter
 	always @(posedge CLOCK_50) begin
-		if (KEY[0] == 1'b0)
-			counter <= 8'h01;
-		if(last_data_received == 8'h1C) begin // A -> add
-			if(counter < 8'd99) counter <= counter + 1'b1;
-		end else if(last_data_received == 8'h1B) begin // S -> subtract
-			if(counter > 8'd1) counter <= counter - 1'b1;
-		end
+		keyCode <= last_data_received;
 	end
 
 	PS2_Controller PS2 (
