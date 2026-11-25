@@ -45,7 +45,7 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR);
 			shuffle_IDLE: 		if(keyCode == 8'h33) begin
 										findCard <= 1'b1;
 										curr <= shuffle_SEARCH;
-									end else nextState <= shuffle_IDLE;
+									end
 			shuffle_SEARCH:	if(foundCard & ~findCard) begin // ~findCard delays it by 1 cycle so currCard can update properly
 										curr <= shuffle_FOUND;
 									end else begin
