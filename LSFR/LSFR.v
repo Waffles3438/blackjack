@@ -9,7 +9,7 @@ module LSFR(clk, number, resetn);
 	
 	// D flip flops
 	always @(posedge clk) begin
-		if(resetn) 
+		if(~resetn) 
 			Q <= seed;
 		else
 			Q <= {Q[4:0], Q[5] ^ Q[4]};

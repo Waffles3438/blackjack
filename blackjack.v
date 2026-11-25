@@ -32,11 +32,11 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR);
 	bet_display b_display (counter, HEX0, HEX1);
 	
 	// getting a random card
-	shuffle randomCard(CLOCK_50, usedCards, currCard, findCard, foundCard, ~KEY[0]);
+	shuffle randomCard(CLOCK_50, usedCards, currCard, findCard, foundCard, KEY[0]);
 	
 	// FSM for shuffling
 	localparam shuffle_IDLE = 2'b00, shuffle_SEARCH = 2'b01, shuffle_FOUND = 2'b10;
-	reg [1:0] curr = shuffle_IDLE, nextState;
+	reg [1:0] curr = shuffle_IDLE;
 	
 	// game logic
 	always @(posedge CLOCK_50) begin
