@@ -70,7 +70,11 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 	
 	// FSM for shuffling
 	localparam shuffle_IDLE = 2'b00, shuffle_SEARCH = 2'b01, shuffle_FOUND = 2'b10;
-	reg [1:0] curr = shuffle_IDLE;
+	reg [1:0] shuffle_state = shuffle_IDLE;
+	
+	// FSM for game
+	localparam SETBET = 2'b00, PLAYER_TURN = 2'b01, COMPUTER_TURN = 2'b10, FINISH = 2'b11;
+	reg [1:0] game_state = SETBET;
 	
 	// game logic
 	always @(posedge CLOCK_50) begin
@@ -111,6 +115,7 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 									end
 									default: curr <= shuffle_IDLE;
 		endcase
+
 	
 		if(~KEY[0]) begin // reset everything
 			usedCards <= 52'b0;
