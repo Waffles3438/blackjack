@@ -13,6 +13,8 @@ delete wave *
 add wave -noupdate -divider {Testbench inputs}
 add wave -noupdate /testbench/CLOCK_50
 add wave -noupdate /testbench/KEY
+add wave -noupdate /testbench/key_action
+add wave -noupdate -radix hexadecimal /testbench/scan_code
 add wave -noupdate -divider {Keyboard decoder}
 add wave -noupdate /testbench/DUT/keyboardTest/release_key_detected
 add wave -noupdate -radix hexadecimal /testbench/DUT/keyboardTest/last_data_received
