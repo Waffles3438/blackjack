@@ -18,7 +18,7 @@ module shuffle(clk, usedCards, currCard, findCard, foundCard, resetn);
 		
 		if(findCard) begin
 			foundCard <= 1'b0;
-		end else if(number <= 6'd52 & ~usedCards[number - 1'b1] & ~foundCard) begin
+		end else if(number >= 6'd1 && number <= 6'd52 && ~usedCards[number - 1'b1] && ~foundCard) begin
 			currCard <= number - 1'b1;
 			foundCard <= 1'b1;
 		end
