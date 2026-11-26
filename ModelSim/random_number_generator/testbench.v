@@ -4,6 +4,7 @@
 module testbench ( );
 
 	parameter CLOCK_PERIOD = 20;
+  localparam key_a = 8'h1C, key_s = 8'h1B, key_enter = 8'h5A, key_shift = 8'h12;
 
   reg CLOCK_50 = 0;
   reg [3:0] KEY;
@@ -29,47 +30,84 @@ module testbench ( );
 		#20 KEY[0] <= 1'b0; // reset
 		#20 KEY[0] <= 1'b1; // done reset
 
-    // generate first "random" number
-		#20 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+    // press a
+		#6000 key_action <= 1'b1; scan_code = 8'h1C;      // a key
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'hF0;      // PS/2 keyboard release
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+		#80 key_action <= 1'b1; scan_code = 8'h1C;      // a key
 		#20 key_action <= 1'b0;
 
-    #20 KEY[0] <= 1'b0; // reset
-		#20 KEY[0] <= 1'b1; // done reset
-
-    // generate first "random" number
-		#20 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+    // press a
+		#6000 key_action <= 1'b1; scan_code = 8'h1C;      // a key
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'hF0;      // PS/2 keyboard release
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
-		#20 key_action <= 1'b0;
-    
-    // generate first "random" number
-		#20 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
-    #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'hF0;      // PS/2 keyboard release
-    #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+		#80 key_action <= 1'b1; scan_code = 8'h1C;      // a key
 		#20 key_action <= 1'b0;
 
-    // generate first "random" number
-		#20 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+    // press a
+		#6000 key_action <= 1'b1; scan_code = 8'h1C;      // a key
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'hF0;      // PS/2 keyboard release
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+		#80 key_action <= 1'b1; scan_code = 8'h1C;      // a key
 		#20 key_action <= 1'b0;
 
-    // generate first "random" number
-		#20 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+    // press s
+		#6000 key_action <= 1'b1; scan_code = 8'h1B;      // s key
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'hF0;      // PS/2 keyboard release
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
     #20 key_action <= 1'b0;
-		#80 key_action <= 1'b1; scan_code = 8'h33;      // PS/2 keyboard h key
+		#80 key_action <= 1'b1; scan_code = 8'h1B;      // s key
+		#20 key_action <= 1'b0;
+
+    // press h, should do nothing
+		#6000 key_action <= 1'b1; scan_code = 8'h33;      // h key
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'h33;      // h key
+		#20 key_action <= 1'b0;
+
+    // press enter, game_state should go to player turn
+		#6000 key_action <= 1'b1; scan_code = 8'h5A;      // enter key
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'h5A;      // enter key
+		#20 key_action <= 1'b0;
+
+    // press a, should do nothing
+		#6000 key_action <= 1'b1; scan_code = 8'h1C;      // a key
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'h1C;      // a key
+		#20 key_action <= 1'b0;
+
+    // press s, should do nothing
+		#6000 key_action <= 1'b1; scan_code = 8'h1B;      //s key
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'h1B;      // s key
+		#20 key_action <= 1'b0;
+
+    // press h
+		#6000 key_action <= 1'b1; scan_code = 8'h33;      // h key
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'h33;      // h key
+		#20 key_action <= 1'b0;
+
+    // press shift should go to game state (computer turn)
+		#6000 key_action <= 1'b1; scan_code = 8'h12;      // shift key
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'hF0;      // release
+    #20 key_action <= 1'b0;
+		#80 key_action <= 1'b1; scan_code = 8'h12;      // shift key
 		#20 key_action <= 1'b0;
 
     #20000 $stop;
