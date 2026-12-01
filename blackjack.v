@@ -1,4 +1,4 @@
-module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards, playerCards, dealerCount, playerCount, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
+module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
    input CLOCK_50;             // DE-series 50 MHz clock signal
    input wire [3:0] KEY;       // DE-series pushbuttons
 	
@@ -57,10 +57,10 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 	output wire VGA_SYNC_N;
 	output wire VGA_CLK;
 	
-	output wire [41:0] dealerCards; 
-	output wire [41:0] playerCards; 
-	output reg [2:0] dealerCount; 
-	output reg [2:0] playerCount; 
+	wire [41:0] dealerCards; 
+	wire [41:0] playerCards; 
+	reg [2:0] dealerCount; 
+	reg [2:0] playerCount; 
 	
 	parameter RESOLUTION = "320x240";
 	parameter COLOR_DEPTH = 9;
