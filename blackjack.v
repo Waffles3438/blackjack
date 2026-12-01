@@ -1,4 +1,4 @@
-module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, playerCards, dealerCount, playerCount, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
+module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards, playerCards, dealerCount, playerCount, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
    input CLOCK_50;             // DE-series 50 MHz clock signal
    input wire [3:0] KEY;       // DE-series pushbuttons
 	
@@ -18,6 +18,9 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 	
 	// bet amount
 	reg [7:0] betAmount = 8'b1;
+	// balance 
+	reg [10:0] balance = 11'd200;
+	
 	
 	// shuffling
 	wire [5:0] currCard;
@@ -50,22 +53,19 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 	output wire VGA_SYNC_N;
 	output wire VGA_CLK;
 	
-	output wire [5:0] dealerCard; 
+	output wire [29:0] dealerCards; 
 	output wire [29:0] playerCards; 
 	output reg [2:0] dealerCount; 
 	output reg [2:0] playerCount; 
 	
-	parameter RESOLUTION = "160x120";
+	parameter RESOLUTION = "320x240";
 	parameter COLOR_DEPTH = 9;
 
 	//Internal VGA signals
-	wire [7:0] x;
-	wire [6:0] y;
+	wire [8:0] x;
+	wire [7:0] y;
 	wire [8:0] color;
 	wire write;
-	
-	//Blackjack display 
-	blackjackDisplay display (.CLOCK_50(CLOCK_50), .resetn(KEY[0]), .x(x), .y(y), .color(color), .write(write), .dealerCard(dealerCard), .playerCards(playerCards), .dealerCount(dealerCount), .playerCount(playerCount));
 
 	//VGA adapter
 	vga_adapter VGA (.resetn(KEY[0]), .clock(CLOCK_50), .color(color), .x(x), .y(y), .write(write), .VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B), .VGA_HS(VGA_HS), .VGA_VS(VGA_VS), .VGA_BLANK_N(VGA_BLANK_N), .VGA_SYNC_N(VGA_SYNC_N), .VGA_CLK(VGA_CLK));
@@ -73,7 +73,7 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 	defparam VGA.RESOLUTION = RESOLUTION;
 	defparam VGA.COLOR_DEPTH = COLOR_DEPTH;
 
-	assign dealerCard = dealerCard0;
+	assign dealerCards = {dealerCard4, dealerCard3, dealerCard2, dealerCard1, dealerCard0};
 
 	assign playerCards = {playerCard4, playerCard3, playerCard2, playerCard1, playerCard0}; 
 		
@@ -82,7 +82,6 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 	
 	// display bet amount
 	bet_display b_display (betAmount, HEX0, HEX1);
-	reg [10:0] balance = 11'd200;
 	
 	// getting a random card
 	shuffle randomCard(CLOCK_50, usedCards, currCard, findCard, foundCard, KEY[0]);
@@ -110,6 +109,12 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCard, 
 	reg [1:0] finish_state = DETERMINE_WINNER;
 	localparam PLAYER_WINNER = 2'b00, COMPUTER_WINNER = 2'b01, TIE = 2'b10;
 	reg [1:0] winner;
+	
+	wire showWinner; 
+	assign showWinner = (game_state == FINISH && finish_state == PLAY_AGAIN);
+	
+	//Blackjack display 
+	blackjackDisplay display (.CLOCK_50(CLOCK_50), .resetn(KEY[0]), .x(x), .y(y), .color(color), .write(write), .dealerCards(dealerCards), .playerCards(playerCards), .dealerCount(dealerCount), .playerCount(playerCount), .betAmount(betAmount), .balance(balance), .dealerTotal(computerTotal), .playerTotal(playerTotal), .winner(winner), .showWinner(showWinner));
 	
 	// game logic
 	always @(posedge CLOCK_50) begin
