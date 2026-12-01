@@ -38,11 +38,9 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
 	reg [3:0] balanceTens;
 	reg [3:0] balanceOnes;
 	
-	reg [3:0] dealerHundreds;
 	reg [3:0] dealerTens;
 	reg [3:0] dealerOnes;
 
-	reg [3:0] playerHundreds;
 	reg [3:0] playerTens;
 	reg [3:0] playerOnes;
 
@@ -201,12 +199,10 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
 		 balanceOnes = balance % 10;
 
 		 // Convert dealer total into three decimal digits
-		 dealerHundreds = dealerTotal / 100;
 		 dealerTens = (dealerTotal / 10) % 10;
 		 dealerOnes = dealerTotal % 10;
 
 		 // Convert player total into three decimal digits
-		 playerHundreds = playerTotal / 100;
 		 playerTens = (playerTotal / 10) % 10;
 		 playerOnes = playerTotal % 10;
 
@@ -344,26 +340,18 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
 				end
 			end
 
-			// Dealer hundreds
+			// Dealer tens
 			else if (scanX >= 274 && scanX < 284) begin
-				selectedDigit = dealerHundreds;
+            selectedDigit = dealerTens;
             textCol = (scanX - 274) / 2;
             selectedBitmap = digitBitmap(selectedDigit);
             textActive = 1'b1;
 			end
 
-			// Dealer tens
-			else if (scanX >= 286 && scanX < 296) begin
-            selectedDigit = dealerTens;
-            textCol = (scanX - 286) / 2;
-            selectedBitmap = digitBitmap(selectedDigit);
-            textActive = 1'b1;
-			end
-
 			// Dealer ones
-			else if (scanX >= 298 && scanX < 308) begin
+			else if (scanX >= 286 && scanX < 296) begin
             selectedDigit = dealerOnes;
-            textCol = (scanX - 298) / 2;
+            textCol = (scanX - 286) / 2;
             selectedBitmap = digitBitmap(selectedDigit);
             textActive = 1'b1;
 			end
@@ -398,26 +386,18 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
             end
 			end
 
-			// Player hundreds
+			// Player tens
 			else if (scanX >= 274 && scanX < 284) begin
-            selectedDigit = playerHundreds;
+            selectedDigit = playerTens;
             textCol = (scanX - 274) / 2;
             selectedBitmap = digitBitmap(selectedDigit);
             textActive = 1'b1;
 			end
 
-			// Player tens
-			else if (scanX >= 286 && scanX < 296) begin
-            selectedDigit = playerTens;
-            textCol = (scanX - 286) / 2;
-            selectedBitmap = digitBitmap(selectedDigit);
-            textActive = 1'b1;
-			end
-
 			// Player ones
-			else if (scanX >= 298 && scanX < 308) begin
+			else if (scanX >= 286 && scanX < 296) begin
             selectedDigit = playerOnes;
-            textCol = (scanX - 298) / 2;
+            textCol = (scanX - 286) / 2;
             selectedBitmap = digitBitmap(selectedDigit);
             textActive = 1'b1;
 			end
