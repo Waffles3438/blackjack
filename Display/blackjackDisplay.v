@@ -2,8 +2,8 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
     
    input wire CLOCK_50;
    input wire resetn;
-	input wire [29:0] dealerCards; 
-	input wire [29:0] playerCards; 
+	input wire [41:0] dealerCards;
+	input wire [41:0] playerCards;
 	input wire [2:0] dealerCount; 
 	input wire [2:0] playerCount; 
 	input wire [7:0] betAmount; 
@@ -556,6 +556,20 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
          inCard = 1'b1;
 		end
 
+      // Dealer card 6
+      else if (dealerCount > 5 && scanX >= 200 && scanX < 225 && scanY >= 85 && scanY < 125) begin
+			selectedCard = dealerCards[35:30];
+         romAddress = (scanY - 85) * 25 + (scanX - 200);
+         inCard = 1'b1;
+		end
+
+      // Dealer card 7
+      else if (dealerCount > 6 && scanX >= 227 && scanX < 252 && scanY >= 85 && scanY < 125) begin
+			selectedCard = dealerCards[41:36];
+         romAddress = (scanY - 85) * 25 + (scanX - 227);
+         inCard = 1'b1;
+		end
+
 		//Player card 1
 		else if (playerCount > 0 && scanX >= 65 && scanX < 90 && scanY >= 160 && scanY < 200) begin
 
@@ -592,6 +606,22 @@ module blackjackDisplay (CLOCK_50, resetn, x, y, color, write, dealerCards, play
 
 			selectedCard = playerCards[29:24];
 			romAddress = (scanY - 160) * 25 + (scanX - 173);
+			inCard = 1'b1;
+		end
+
+		//Player card 6
+		else if (playerCount > 5 && scanX >= 200 && scanX < 225 && scanY >= 160 && scanY < 200) begin
+
+			selectedCard = playerCards[35:30];
+			romAddress = (scanY - 160) * 25 + (scanX - 200);
+			inCard = 1'b1;
+		end
+
+		//Player card 7
+		else if (playerCount > 6 && scanX >= 227 && scanX < 252 && scanY >= 160 && scanY < 200) begin
+
+			selectedCard = playerCards[41:36];
+			romAddress = (scanY - 160) * 25 + (scanX - 227);
 			inCard = 1'b1;
 		end
 

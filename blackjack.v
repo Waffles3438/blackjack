@@ -33,12 +33,16 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 	reg [5:0] dealerCard2;
 	reg [5:0] dealerCard3;
 	reg [5:0] dealerCard4;
+	reg [5:0] dealerCard5;
+	reg [5:0] dealerCard6;
 
 	reg [5:0] playerCard0;
 	reg [5:0] playerCard1;
 	reg [5:0] playerCard2;
 	reg [5:0] playerCard3;
 	reg [5:0] playerCard4; 
+	reg [5:0] playerCard5;
+	reg [5:0] playerCard6;
 
 	reg gameStart = 1'b0; 
 	reg dealingDealer = 1'b0; 
@@ -53,8 +57,8 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 	output wire VGA_SYNC_N;
 	output wire VGA_CLK;
 	
-	output wire [29:0] dealerCards; 
-	output wire [29:0] playerCards; 
+	output wire [41:0] dealerCards; 
+	output wire [41:0] playerCards; 
 	output reg [2:0] dealerCount; 
 	output reg [2:0] playerCount; 
 	
@@ -73,9 +77,9 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 	defparam VGA.RESOLUTION = RESOLUTION;
 	defparam VGA.COLOR_DEPTH = COLOR_DEPTH;
 
-	assign dealerCards = {dealerCard4, dealerCard3, dealerCard2, dealerCard1, dealerCard0};
+	assign dealerCards = {dealerCard6, dealerCard5, dealerCard4, dealerCard3, dealerCard2, dealerCard1, dealerCard0};
 
-	assign playerCards = {playerCard4, playerCard3, playerCard2, playerCard1, playerCard0}; 
+	assign playerCards = {playerCard6, playerCard5, playerCard4, playerCard3, playerCard2, playerCard1, playerCard0}; 
 		
 	// get keyboard inputs
 	keyboard_decoder keyboardTest (CLOCK_50, KEY, PS2_CLK, PS2_DAT, keyCode);
@@ -142,12 +146,16 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 			dealerCard2 <= 6'b0;
 			dealerCard3 <= 6'b0;
 			dealerCard4 <= 6'b0;
+			dealerCard5 <= 6'b0;
+			dealerCard6 <= 6'b0;
 
 			playerCard0 <= 6'b0;
 			playerCard1 <= 6'b0;
 			playerCard2 <= 6'b0;
 			playerCard3 <= 6'b0;
 			playerCard4 <= 6'b0;
+			playerCard5 <= 6'b0;
+			playerCard6 <= 6'b0;
 
 			gameStart <= 1'b0; 
 			dealingDealer <= 1'b0; 
@@ -167,7 +175,7 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 
 				PLAYER_TURN: begin
 									case(shuffle_state) 
-										shuffle_IDLE:	if(keyCode == 8'h33 && playerCount < 3'd5) begin
+										shuffle_IDLE:	if(keyCode == 8'h33 && playerCount < 3'd7) begin
 																if(!gameStart) 
 																	dealingDealer <= 1'b1; 
 																else 
@@ -213,6 +221,8 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 																		3'd2: playerCard2 <= currCard;
 																		3'd3: playerCard3 <= currCard;
 																		3'd4: playerCard4 <= currCard;
+																		3'd5: playerCard5 <= currCard;
+																		3'd6: playerCard6 <= currCard;
 																	endcase
 																	if(currCard < 4)
 																		playerAces <= playerAces + 1'b1;
@@ -241,7 +251,7 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 																			game_state <= FINISH; 
 																	end else if(computerTotal > 16)
 																		game_state <= FINISH;
-																	else if(dealerCount < 5) begin
+																	else if(dealerCount < 7) begin
 																		findCard <= 1'b1;
 																		computer_state <= COMPUTER_SEARCH;
 																	end else
@@ -265,6 +275,8 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 																			3'd2: dealerCard2 <= currCard;
 																			3'd3: dealerCard3 <= currCard;
 																			3'd4: dealerCard4 <= currCard;
+																			3'd5: dealerCard5 <= currCard;
+																			3'd6: dealerCard6 <= currCard;
 																		endcase
 																		if(currCard / 4 == 0) // aces are 11
 																			computerTotal <= computerTotal + 7'd11;
@@ -341,12 +353,16 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 																dealerCard2 <= 6'b0;
 																dealerCard3 <= 6'b0;
 																dealerCard4 <= 6'b0;
+																dealerCard5 <= 6'b0;
+																dealerCard6 <= 6'b0;
 
 																playerCard0 <= 6'b0;
 																playerCard1 <= 6'b0;
 																playerCard2 <= 6'b0;
 																playerCard3 <= 6'b0;
 																playerCard4 <= 6'b0;
+																playerCard5 <= 6'b0;
+																playerCard6 <= 6'b0;
 
 																gameStart <= 1'b0; 
 																dealingDealer <= 1'b0; 
