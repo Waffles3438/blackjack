@@ -168,6 +168,9 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, dealerCards,
 						if(betAmount < 8'd99 & betAmount < balance) betAmount <= betAmount + 1'b1;
 					end else if(keyCode == 8'h1B) begin // S - subtract
 						if(betAmount > 8'd1) betAmount <= betAmount - 1'b1;
+					end else if(keyCode == 8'h29) begin // Space - Max bet!!!
+						if(balance >= 99) betAmount <= 99;
+						else betAmount <= balance;
 					end else if(keyCode == 8'h5A) begin // Enter - confirm bet
 						game_state <= PLAYER_TURN;
 					end
