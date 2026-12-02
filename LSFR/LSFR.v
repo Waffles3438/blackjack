@@ -4,8 +4,8 @@ module LSFR(clk, number, resetn);
 	
 	output [5:0] number;
 
-	wire [15:0] seed = 16'b6969676769696769;
-	reg [15:0] Q = 6'b000001; // has an initial condition, so we don't have to press KEY[0] to start generating random numbers
+	wire [15:0] seed = 16'b6969696969696969;
+	reg [15:0] Q = 16'b6969696969696969; // has an initial condition, so we don't have to press KEY[0] to start generating random numbers
 	
 	// D flip flops
 	always @(posedge clk) begin
