@@ -178,14 +178,14 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, VGA_R, VGA_G
 
 				PLAYER_TURN: begin
 									case(shuffle_state) 
-										shuffle_IDLE:	if(keyCode == 8'h33 && playerCount < 3'd7) begin
+										shuffle_IDLE:	if(keyCode == 8'h29 && playerCount < 3'd7) begin // press space to hit
 																if(!gameStart) 
 																	dealingDealer <= 1'b1; 
 																else 
 																	dealingDealer <= 1'b0; 
 																findCard <= 1'b1;
 																shuffle_state <= shuffle_SEARCH;
-															end else if(keyCode == 8'h12 & playerCount > 1) // player stands, so player turn ends and is now computer turn
+															end else if(keyCode == 8'h12 & playerCount > 0) // player stands, so player turn ends and is now computer turn
 																game_state <= COMPUTER_TURN;
 															else if (playerTotal > 21) begin // player busts
 																if(playerAces > 0) begin
@@ -327,7 +327,7 @@ module blackjack(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, LEDR, VGA_R, VGA_G
 																finish_state <= PLAY_AGAIN;
 															end
 									PLAY_AGAIN:	begin
-														if(keyCode == 8'h2D) begin
+														if(keyCode == 8'h29) begin // press space to play again
 															if(balance == 0)
 																; // display like you are garbage or something bc how tf u losing lmao
 															else if(balance > 999)
