@@ -4,17 +4,14 @@ module LSFR(clk, number, resetn);
 	
 	output [5:0] number;
 
-	wire [5:0] seed = 6'b000001;
-	reg [5:0] Q = 6'b000001; // has an initial condition, so we don't have to press KEY[0] to start generating random numbers
+	wire [15:0] seed = 16'b6969676769696769;
+	reg [15:0] Q = 6'b000001; // has an initial condition, so we don't have to press KEY[0] to start generating random numbers
 	
 	// D flip flops
 	always @(posedge clk) begin
-		if(~resetn) 
-			Q <= seed;
-		else
-			Q <= {Q[4:0], Q[5] ^ Q[4]};
+		Q <= {Q[14:0], Q[15] ^ Q[14] ^ Q[12] ^ Q[3]}; 
 	end
 	
-	assign number = Q;
+	assign number = Q[5:0] ^ {Q[9], Q[13], Q[7], Q[15], Q[10], Q[12]} ^ {Q[8], Q[11], Q[14], Q[6],  Q[15], Q[9]}; // xor it to make it more random
 
 endmodule
