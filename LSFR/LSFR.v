@@ -9,7 +9,10 @@ module LSFR(clk, number, resetn);
 	
 	// D flip flops
 	always @(posedge clk) begin
-		Q <= {Q[15:0], Q[16] ^ Q[13]}; 
+		if(~resetn) 
+			Q <= seed;
+		else
+			Q <= {Q[15:0], Q[16] ^ Q[13]}; 
 	end
 
 	assign number = Q[5:0] ^ {Q[6], Q[9], Q[4], Q[2], Q[0], Q[10]} ^ {Q[1], Q[12], Q[16], Q[0],  Q[3], Q[13]}; // xor it to make it more random
