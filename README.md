@@ -15,10 +15,11 @@ A one-player blackjack game written in Verilog for the Terasic DE1-SoC (Cyclone 
 | Key | Action |
 |---|---|
 | `A` / `S` | Raise / lower the bet (1–99, never more than your balance) |
+| `Space` (while betting) | Max bet: 99, or your whole balance if it's less |
 | `Enter` | Confirm the bet |
-| `H` | Hit (the first hit also deals the dealer's card) |
-| `Left Shift` | Stand (after at least 2 cards) |
-| `R` | Play again |
+| `Space` (your turn) | Hit (the first hit also deals the dealer's card) |
+| `Left Shift` | Stand (after at least 1 card) |
+| `Space` (after the result) | Play again |
 | `KEY0` | Reset everything |
 
 - You start with a balance of 200. A win adds your bet, a loss subtracts it, and a tie changes nothing.
