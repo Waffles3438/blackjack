@@ -1,3 +1,5 @@
+DISCLAIMER: We do not want to get academic offenses, so do NOT copy our work. If anyone decides to submit this work as your own, Sowran and I are not liable for any repercussions.
+
 # Blackjack on the DE1-SoC
 
 A one-player blackjack game written in Verilog for the Terasic DE1-SoC (Cyclone V) FPGA, made for ECE241. You play against the dealer with a PS/2 keyboard, and the table is drawn on a VGA monitor.
